@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Димитровград — Погледнато с чужди очи</title>
+<meta property="og:title" content="Димитровград — Погледнато с чужди очи" />
+<meta property="og:description" content="Как изглежда Димитровград през очите на куче, котка, муха, шаран, октопод и ангел? AI визуална трансформация." />
+<meta property="og:image" content="dimitrovgrad.jpg" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="bg_BG" />
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inconsolata:wght@300;400;500&display=swap');
+:root{--bg:#0a0a0f;--surface:#12121a;--border:rgba(255,255,255,0.08);--gold:#c9a84c;--gold-dim:rgba(201,168,76,0.22);--text:#e8e4dc;--text-dim:rgba(232,228,220,0.45);--accent:#7eb8c9}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'Inconsolata',monospace;min-height:100vh;overflow-x:hidden}
+header{padding:34px 40px 20px;border-bottom:1px solid var(--border);display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.title{font-family:'Cormorant Garamond',serif;font-size:clamp(20px,3.2vw,36px);font-weight:300;letter-spacing:.02em;line-height:1.1}
+.title em{font-style:italic;color:var(--gold)}
+.subtitle{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--text-dim);margin-top:5px}
+.badge{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(126,184,201,.3);padding:5px 12px;border-radius:2px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:296px 1fr;min-height:calc(100vh - 106px)}
+.sidebar{border-right:1px solid var(--border);padding:26px 18px;display:flex;flex-direction:column;gap:26px}
+.slabel{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-dim);margin-bottom:9px}
+.clist{display:flex;flex-direction:column;gap:3px}
+.cbtn{display:flex;align-items:center;gap:11px;padding:11px 13px;background:transparent;border:1px solid transparent;border-radius:3px;cursor:pointer;color:var(--text-dim);font-family:'Inconsolata',monospace;font-size:13px;letter-spacing:.04em;text-align:left;transition:all .16s ease;position:relative}
+.cbtn::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--gold);transform:scaleY(0);transition:transform .16s ease;transform-origin:center;border-radius:2px 0 0 2px}
+.cbtn:hover:not(:disabled){border-color:var(--border);color:var(--text);background:rgba(255,255,255,.03)}
+.cbtn.active{border-color:var(--gold-dim);color:var(--gold);background:rgba(201,168,76,.05)}
+.cbtn.active::before{transform:scaleY(1)}
+.cbtn:disabled{opacity:.4;cursor:not-allowed}
+.cicon{font-size:18px;width:24px;text-align:center;flex-shrink:0}
+.cmeta{display:flex;flex-direction:column;gap:1px}
+.cname{font-weight:500}
+.csci{font-size:9px;color:var(--text-dim);font-style:italic}
+.cbtn.active .csci{color:rgba(201,168,76,.5)}
+.info-panel{background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:3px;padding:13px;font-size:11px;line-height:1.7;color:var(--text-dim);min-height:78px}
+.info-panel strong{color:var(--gold);font-weight:500}
+.cstrip{display:none;gap:7px;flex-wrap:wrap}
+.cstrip.on{display:flex}
+.cthumb{flex-shrink:0;cursor:pointer;border:1px solid var(--border);border-radius:2px;overflow:hidden;width:66px;transition:border-color .16s;position:relative}
+.cthumb:hover{border-color:var(--gold-dim)}
+.cthumb.cur{border-color:var(--gold)}
+.cthumb img{width:100%;display:block}
+.cthumb .tl{position:absolute;bottom:0;left:0;right:0;background:rgba(10,10,15,.85);font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim);padding:2px 4px;text-align:center}
+.cthumb.cur .tl{color:var(--gold)}
+.content{padding:26px 34px;display:flex;flex-direction:column;gap:18px}
+.cwrap{position:relative;width:100%;max-width:840px}
+.clabel{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-dim);margin-bottom:7px;display:flex;align-items:center;gap:9px}
+.clabel::after{content:'';flex:1;height:1px;background:var(--border)}
+#mainCanvas{width:100%;border-radius:2px;border:1px solid var(--border);display:block;background:#0e0e16}
+.welcome{display:flex;flex-direction:column;align-items:center;justify-content:center;height:360px;text-align:center;gap:13px;color:var(--text-dim);max-width:840px;border:1px solid var(--border);border-radius:2px}
+.welcome .wi{font-size:48px;opacity:.22}
+.welcome p{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:300;font-style:italic;max-width:360px;line-height:1.6}
+.welcome small{font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+.overlay{position:absolute;inset:26px 0 0 0;background:rgba(10,10,15,.9);display:none;align-items:center;justify-content:center;flex-direction:column;gap:13px;border-radius:2px;border:1px solid var(--border)}
+.overlay.on{display:flex}
+.spinner{width:26px;height:26px;border:2px solid rgba(255,255,255,.08);border-top-color:var(--gold);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.otext{font-size:11px;letter-spacing:.09em;color:var(--text-dim)}
+.pbar{width:150px;height:2px;background:rgba(255,255,255,.07);border-radius:2px;overflow:hidden}
+.pfill{height:100%;background:var(--gold);border-radius:2px;width:0%;transition:width .25s ease}
+.ostep{font-size:10px;color:var(--gold);letter-spacing:.06em;margin-top:-5px}
+.ai-panel{max-width:840px;background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:3px;padding:17px 21px;display:none}
+.ai-panel.on{display:block}
+.ai-hdr{font-size:9px;letter-spacing:.17em;text-transform:uppercase;color:var(--text-dim);margin-bottom:9px;padding-bottom:9px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.ai-name{color:var(--gold);font-weight:500}
+.ai-body{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:300;line-height:1.76;color:var(--text)}
+.btnrow{display:flex;gap:9px;margin-top:13px;flex-wrap:wrap}
+.abtn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;background:transparent;border:1px solid var(--gold-dim);color:var(--gold);font-family:'Inconsolata',monospace;font-size:10px;letter-spacing:.11em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all .16s}
+.abtn:hover{background:var(--gold-dim)}
+.abtn.fb{border-color:rgba(66,103,178,.38);color:#7a9bd4}
+.abtn.fb:hover{background:rgba(66,103,178,.14)}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.sidebar{border-right:none;border-bottom:1px solid var(--border);padding:14px}.clist{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}header{padding:18px 14px 13px}.content{padding:14px}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1 class="title"><em>Димитровград</em> &mdash; Погледнато с чужди очи</h1>
+    <p class="subtitle">AI визуална трансформация &middot; зрителна биология</p>
+  </div>
+  <div class="badge">&#11041; Vision Engine</div>
+</header>
+<div class="grid">
+  <aside class="sidebar">
+    <div>
+      <p class="slabel">Избери същество</p>
+      <div class="clist" id="clist">
+        <button class="cbtn" data-c="dog" onclick="pick(this)"><span class="cicon">&#128021;</span><span class="cmeta"><span class="cname">Куче</span><span class="csci">Canis lupus familiaris</span></span></button>
+        <button class="cbtn" data-c="cat" onclick="pick(this)"><span class="cicon">&#128008;</span><span class="cmeta"><span class="cname">Котка</span><span class="csci">Felis catus</span></span></button>
+        <button class="cbtn" data-c="fly" onclick="pick(this)"><span class="cicon">&#129714;</span><span class="cmeta"><span class="cname">Муха</span><span class="csci">Musca domestica</span></span></button>
+        <button class="cbtn" data-c="carp" onclick="pick(this)"><span class="cicon">&#128031;</span><span class="cmeta"><span class="cname">Шаран</span><span class="csci">Cyprinus carpio</span></span></button>
+        <button class="cbtn" data-c="oct" onclick="pick(this)"><span class="cicon">&#128025;</span><span class="cmeta"><span class="cname">Октопод</span><span class="csci">Octopus vulgaris</span></span></button>
+        <button class="cbtn" data-c="angel" onclick="pick(this)"><span class="cicon">&#10022;</span><span class="cmeta"><span class="cname">Ангел</span><span class="csci">Православна традиция</span></span></button>
+      </div>
+    </div>
+    <div>
+      <p class="slabel">Научна бележка</p>
+      <div class="info-panel" id="infopanel"><span style="font-family:'Cormorant Garamond',serif;font-size:13px;font-style:italic;">Избери същество, за да видиш Димитровград през неговите очи.</span></div>
+    </div>
+    <div>
+      <p class="slabel">Сравни версии</p>
+      <div class="cstrip" id="cstrip"></div>
+      <p id="chint" style="font-size:10px;color:var(--text-dim);margin-top:6px;">Генерираните версии ще се натрупват тук</p>
+    </div>
+  </aside>
+  <main class="content">
+    <div class="cwrap" id="cwrap">
+      <div class="clabel" id="clabel">Оригинална снимка</div>
+      <div id="welcome" class="welcome">
+        <div class="wi">&#9672;</div>
+        <p>Избери същество от менюто вляво</p>
+        <small>Трансформацията се изчислява директно в браузъра &mdash; без качване на снимки</small>
+      </div>
+      <canvas id="cv" style="display:none;"></canvas>
+      <div class="overlay" id="ov">
+        <div class="spinner"></div>
+        <div class="otext" id="otext">Зареждане...</div>
+        <div class="pbar"><div class="pfill" id="pfill"></div></div>
+        <div class="ostep" id="ostep"></div>
+      </div>
+    </div>
+    <div class="ai-panel" id="aipanel">
+      <div class="ai-hdr"><span>Научно описание &middot; AI</span><span class="ai-name" id="ainame"></span></div>
+      <div class="ai-body" id="aitext"></div>
+      <div class="btnrow">
+        <button class="abtn" onclick="dlImg()">&#8595; Запази JPG</button>
+        <button class="abtn fb" onclick="fbShare()">&#9633; Сподели във Facebook</button>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────────
+const D={
+  dog:{name:'Куче',info:'<strong>Дихроматично зрение</strong> — два фоторецептора: жълт (~555nm) и синьо-виолетов (~429nm). Червеното изчезва, слива се с жълтото. Зрителна острота ~6x по-ниска от човешката, но детекцията на движение е превъзходна. Поле ~240°.',steps:['Инициализирам дихроматичен модел...','Премахвам червения канал...','Прилагам жълто-синя гама...','Готово!']},
+  cat:{name:'Котка',info:'<strong>Дихроматично + tapetum lucidum</strong> — синьо и жълтозелено, без червено. Tapetum луциdum отразява светлина обратно → 6-8x по-чувствителни в тъмно. Вертикалният зеничен процеп дава голяма дълбочина на полето.',steps:['Активирам tapetum lucidum...','Усилвам ниската светлина...','Прилагам котешка гама...','Готово!']},
+  fly:{name:'Муха',info:'<strong>Фасетно oko</strong> — ~4000 омматидии. Зрително поле ~360°. Вижда UV и зелено, НЕ червено. ~250fps → движенията изглеждат забавени. Ниска острота — мозайчна картина.',steps:['Конструирам 4000 омматидии...','Добавям UV канал...','Прилагам фасетна мозайка...','Готово!']},
+  carp:{name:'Шаран',info:'<strong>Тетрахроматично + UV</strong> — четири вида конуси: UV, синьо, зелено, червено. Вижда невидими за хората честоти. Широко поле ~340°. Адаптиран за мътна вода.',steps:['Зареждам UV рецептори...','Активирам 4-ти цветен канал...','Усилвам контраста...','Готово!']},
+  oct:{name:'Октопод',info:'<strong>Монохроматично + поляризационно</strong> — само един фоторецептор (напълно цветно сляп!), но улавя поляризирана светлина. Хроматична аберация за цветово разграничаване. Изключителен контраст.',steps:['Деактивирам цветовите канали...','Зареждам поляризационен филтър...','Добавям хроматична аберация...','Готово!']},
+  angel:{name:'Ангел',info:'<strong>Теофанично зрение</strong> — православна традиция: ангелите виждат с Богопознание (θεωρία), не с физически очи. Материята е прозрачна — всичко свети с Нетварна Таворска Светлина. Тъмнина не съществува. Времето е вечно настояще.',steps:['Разтваряне на материята...','Нетварна светлина прониква...','Вечното настояще...','Готово!']}
+};
+
+// ── STATE ─────────────────────────────────────────────────────────────────────
+let cur=null, busy=false;
+const cache={}, thumbs={}, aiCache={};
+
+// ── IMAGE LOAD ────────────────────────────────────────────────────────────────
+let srcImg=null, imgReady=false;
+
+function loadSourceImage(){
+  return new Promise((res,rej)=>{
+    if(imgReady){res(srcImg);return;}
+    const img=new Image();
+    img.crossOrigin='anonymous';
+    img.onload=()=>{srcImg=img;imgReady=true;res(img);};
+    img.onerror=()=>{
+      // try without crossOrigin
+      const img2=new Image();
+      img2.onload=()=>{srcImg=img2;imgReady=true;res(img2);};
+      img2.onerror=()=>rej('Не мога да заредя dimitrovgrad.jpg');
+      img2.src='dimitrovgrad.jpg?v='+Date.now();
+    };
+    img.src='dimitrovgrad.jpg';
+  });
+}
+
+// ── PICK ──────────────────────────────────────────────────────────────────────
+async function pick(btn){
+  const c=btn.dataset.c;
+  if(c===cur||busy)return;
+  document.querySelectorAll('.cbtn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  cur=c;
+  document.getElementById('infopanel').innerHTML=D[c].info;
+  if(cache[c]){renderCache(c);}
+  else{await process(c);}
+}
+
+function renderCache(c){
+  const cv=document.getElementById('cv');
+  cv.getContext('2d').putImageData(cache[c],0,0);
+  setLabel(c);activateThumb(c);showAI(c);
+}
+
+// ── PROCESS ──────────────────────────────────────────────────────────────────
+async function process(c){
+  busy=true;
+  document.querySelectorAll('.cbtn').forEach(b=>b.disabled=true);
+  document.getElementById('welcome').style.display='none';
+  const cv=document.getElementById('cv');
+  cv.style.display='block';
+  const ov=document.getElementById('ov');
+  ov.classList.add('on');
+  const pfill=document.getElementById('pfill');
+  const ostep=document.getElementById('ostep');
+  const otext=document.getElementById('otext');
+  const steps=D[c].steps;
+  otext.textContent='Прилагам зрителен модел...';
+  ostep.textContent=steps[0];
+  pfill.style.width='4%';
+
+  let img;
+  try{img=await loadSourceImage();}
+  catch(e){
+    ov.classList.remove('on');
+    document.querySelectorAll('.cbtn').forEach(b=>b.disabled=false);
+    busy=false;
+    alert('Грешка: '+e+'\nПровери дали dimitrovgrad.jpg е в същата папка като index.html.');
+    return;
+  }
+
+  // Scale to max 1100px for speed
+  const MAX=1100;
+  let sw=img.naturalWidth, sh=img.naturalHeight;
+  if(sw>MAX){const r=MAX/sw;sw=MAX;sh=Math.round(sh*r);}
+  cv.width=sw; cv.height=sh;
+  const ctx=cv.getContext('2d');
+  ctx.drawImage(img,0,0,sw,sh);
+  pfill.style.width='18%';
+  ostep.textContent=steps[1];
+  await tick();
+
+  let imgData;
+  try{imgData=ctx.getImageData(0,0,sw,sh);}
+  catch(e){
+    ov.classList.remove('on');
+    document.querySelectorAll('.cbtn').forEach(b=>b.disabled=false);
+    busy=false;
+    alert('CORS грешка при четене на пикселите.\nЗадължително отвори сайта от GitHub Pages, не от локален файл!');
+    return;
+  }
+
+  pfill.style.width='30%';
+  ostep.textContent=steps[2];
+  await tick();
+
+  await applyVision(imgData,c,(p)=>{
+    pfill.style.width=(30+p*62)+'%';
+  });
+
+  pfill.style.width='97%';
+  ostep.textContent=steps[3];
+  ctx.putImageData(imgData,0,0);
+
+  // cache
+  cache[c]=new ImageData(new Uint8ClampedArray(imgData.data),sw,sh);
+  thumbs[c]=cv.toDataURL('image/jpeg',0.6);
+
+  pfill.style.width='100%';
+  await tick();
+  ov.classList.remove('on');
+  pfill.style.width='0%';
+  document.querySelectorAll('.cbtn').forEach(b=>b.disabled=false);
+  busy=false;
+
+  setLabel(c);addThumb(c);fetchAI(c);
+}
+
+// ── VISION FILTERS ────────────────────────────────────────────────────────────
+async function applyVision(imgData,c,progress){
+  const d=imgData.data,w=imgData.width,h=imgData.height;
+  const CHUNK=50;
+  switch(c){
+    case 'dog': await rows(d,w,h,CHUNK,pxDog,progress); break;
+    case 'cat': await rows(d,w,h,CHUNK,pxCat,progress); break;
+    case 'fly': await rows(d,w,h,CHUNK,pxFly,progress); mosaic(d,w,h); break;
+    case 'carp': await rows(d,w,h,CHUNK,pxCarp,progress); break;
+    case 'oct': await rows(d,w,h,CHUNK,pxOct,progress); ca(d,w,h,3); break;
+    case 'angel': await rows(d,w,h,CHUNK,pxAngel,progress); bloom(d,w,h); break;
+  }
+}
+
+async function rows(d,w,h,chunk,fn,progress){
+  for(let y=0;y<h;y+=chunk){
+    const ey=Math.min(y+chunk,h);
+    for(let r=y;r<ey;r++)for(let x=0;x<w;x++)fn(d,(r*w+x)*4);
+    progress(y/h);
+    await tick();
+  }
+}
+
+function pxDog(d,i){
+  const r=d[i],g=d[i+1],b=d[i+2];
+  const y2=r*.6+g*.5;
+  d[i]=cl(y2*.93);d[i+1]=cl(y2*.8);d[i+2]=cl(b*.75);
+}
+function pxCat(d,i){
+  const r=d[i],g=d[i+1],b=d[i+2];
+  const L=.299*r+.587*g+.114*b;
+  d[i]=cl((L*.5+g*.35)*1.3);d[i+1]=cl((L*.55+g*.42)*1.35);d[i+2]=cl((b*.72+L*.2)*1.42);
+}
+function pxFly(d,i){
+  const r=d[i],g=d[i+1],b=d[i+2];
+  const uv=b*.55;
+  d[i]=cl(uv*.35+g*.12);d[i+1]=cl(g*.87);d[i+2]=cl(b*.6+uv*.5+32);
+}
+function pxCarp(d,i){
+  const r=d[i],g=d[i+1],b=d[i+2];
+  const L=.299*r+.587*g+.114*b;
+  const uv=Math.max(0,b-80)*.85;
+  const s=1.55;
+  d[i]=cl(L+(r-L)*s+uv*.5);d[i+1]=cl(L+(g-L)*s);d[i+2]=cl(L+(b-L)*s+uv*.18);
+}
+function pxOct(d,i){
+  const r=d[i],g=d[i+1],b=d[i+2];
+  const gray=cl(.299*r+.587*g+.114*b);
+  const c2=cl((gray-128)*1.45+128);
+  d[i]=cl(c2*.91);d[i+1]=cl(c2*.97);d[i+2]=cl(c2*1.1+9);
+}
+function pxAngel(d,i){
+  const r=d[i],g=d[i+1],b=d[i+2];
+  const L=.299*r+.587*g+.114*b;
+  const li=Math.pow(L/255,.4)*255;
+  const bl=.28;
+  d[i]=cl(li*1.2*(1-bl)+r*bl+20);d[i+1]=cl(li*1.07*(1-bl)+g*bl+11);d[i+2]=cl(li*.7*(1-bl)+b*bl);
+}
+
+function mosaic(d,w,h){
+  const fs=Math.max(4,Math.floor(w/85));
+  for(let y=0;y<h;y+=fs)for(let x=0;x<w;x+=fs){
+    const cx=Math.min(x+(fs>>1),w-1),cy=Math.min(y+(fs>>1),h-1);
+    const ci=(cy*w+cx)*4;
+    const aR=d[ci],aG=d[ci+1],aB=d[ci+2];
+    for(let fy=y;fy<Math.min(y+fs,h);fy++)for(let fx=x;fx<Math.min(x+fs,w);fx++){
+      const dx=fx-cx,dy=fy-cy,dist=Math.sqrt(dx*dx+dy*dy),idx=(fy*w+fx)*4;
+      if(dist<fs*.46){d[idx]=aR;d[idx+1]=aG;d[idx+2]=aB;}
+      else{d[idx]=cl(aR*.22);d[idx+1]=cl(aG*.22);d[idx+2]=cl(aB*.22);}
+    }
+  }
+}
+
+function ca(d,w,h,sh){
+  const cp=d.slice();
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const i=(y*w+x)*4;
+    d[i]=cp[(y*w+Math.min(x+sh,w-1))*4];
+    d[i+2]=cp[(y*w+Math.max(x-sh,0))*4+2];
+  }
+}
+
+function bloom(d,w,h){
+  const cp=d.slice();const R=9;
+  for(let y=R;y<h-R;y+=2)for(let x=R;x<w-R;x+=2){
+    const i=(y*w+x)*4;
+    const L=.299*cp[i]+.587*cp[i+1]+.114*cp[i+2];
+    if(L>188){
+      const s=(L-188)/67;
+      for(let ky=-R;ky<=R;ky+=2)for(let kx=-R;kx<=R;kx+=2){
+        const dist=Math.sqrt(kx*kx+ky*ky);
+        const str=(1-dist/(R+1))*s*.22;
+        const bi=((y+ky)*w+(x+kx))*4;
+        if(bi>=0&&bi<d.length-3){d[bi]=cl(d[bi]+cp[i]*str);d[bi+1]=cl(d[bi+1]+cp[i+1]*str);d[bi+2]=cl(d[bi+2]+cp[i+2]*str*.5);}
+      }
+    }
+  }
+}
+
+function cl(v){return v<0?0:v>255?255:Math.round(v);}
+function tick(){return new Promise(r=>setTimeout(r,0));}
+
+// ── UI ────────────────────────────────────────────────────────────────────────
+function setLabel(c){document.getElementById('clabel').textContent=D[c].name+' \u00b7 зрителна трансформация';}
+
+function addThumb(c){
+  const strip=document.getElementById('cstrip');
+  document.getElementById('chint').style.display='none';
+  if(strip.querySelector('[data-c="'+c+'"]')){activateThumb(c);return;}
+  strip.querySelectorAll('.cthumb').forEach(t=>t.classList.remove('cur'));
+  const el=document.createElement('div');
+  el.className='cthumb cur';el.dataset.c=c;
+  el.onclick=()=>swThumb(c);
+  el.innerHTML='<img src="'+thumbs[c]+'"><span class="tl">'+D[c].name+'</span>';
+  strip.appendChild(el);
+  strip.classList.add('on');
+}
+
+function activateThumb(c){
+  document.querySelectorAll('.cthumb').forEach(t=>t.classList.toggle('cur',t.dataset.c===c));
+  document.getElementById('cstrip').classList.add('on');
+}
+
+function swThumb(c){
+  if(!cache[c])return;
+  const cv=document.getElementById('cv');
+  cv.getContext('2d').putImageData(cache[c],0,0);
+  setLabel(c);cur=c;
+  document.querySelectorAll('.cbtn').forEach(b=>b.classList.toggle('active',b.dataset.c===c));
+  document.getElementById('infopanel').innerHTML=D[c].info;
+  activateThumb(c);showAI(c);
+}
+
+// ── AI ────────────────────────────────────────────────────────────────────────
+const prompts={
+  dog:'Опиши в 3-4 поетични изречения на български как изглежда провинциален български град за куче: дихроматично зрение, жълто-синя гама без червено, ниска острота, отлична детекция на движение.',
+  cat:'Опиши в 3-4 поетични изречения на български как изглежда провинциален български град за котка: дихроматично зрение, tapetum lucidum усилва нощното виждане 6-8x, вертикален зеничен процеп.',
+  fly:'Опиши в 3-4 поетични изречения на български как изглежда провинциален български град за муха: ~4000 фасетни омматидии, UV и зелено без червено, 250fps, мозайчна картина.',
+  carp:'Опиши в 3-4 поетични изречения на български как изглежда провинциален български град за шаран: тетрахроматично зрение с UV, 4 вида конуси, широко поле, адаптиран за мътна вода.',
+  oct:'Опиши в 3-4 поетични изречения на български как изглежда провинциален български град за октопод: монохроматично (цветно сляп!), поляризирана светлина, хроматична аберация, изключителен контраст.',
+  angel:'Опиши в 3-4 изречения на иконографски поетичен български как изглежда провинциален град от гледна точка на православен ангел: теофанично зрение, Богопознание (θεωρία), Нетварна Таворска Светлина, прозрачна материя.'
+};
+
+async function fetchAI(c){
+  if(aiCache[c]){showAI(c);return;}
+  const p=document.getElementById('aipanel');p.classList.add('on');
+  document.getElementById('ainame').textContent=D[c].name;
+  document.getElementById('aitext').textContent='...';
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:prompts[c]}]})});
+    const data=await res.json();
+    aiCache[c]=(data.content||[]).map(x=>x.text||'').join('')||D[c].info.replace(/<[^>]+>/g,'');
+  }catch(e){aiCache[c]=D[c].info.replace(/<[^>]+>/g,'');}
+  showAI(c);
+}
+
+function showAI(c){
+  const p=document.getElementById('aipanel');p.classList.add('on');
+  document.getElementById('ainame').textContent=D[c].name;
+  document.getElementById('aitext').textContent=aiCache[c]||'...';
+}
+
+function dlImg(){
+  const cv=document.getElementById('cv');
+  if(cv.style.display==='none')return;
+  const a=document.createElement('a');
+  a.href=cv.toDataURL('image/jpeg',.92);
+  a.download='dimitrovgrad_'+(cur||'vision')+'.jpg';
+  a.click();
+}
+
+function fbShare(){
+  window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(location.href),'_blank','width=620,height=400');
+}
+</script>
+</body>
+</html>
